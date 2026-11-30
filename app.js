@@ -3,12 +3,12 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCc-j-qqn0IJo12RAPDqetMgf4BVp5qb_k",
+  authDomain: "codeon-407b9.firebaseapp.com",
+  projectId: "codeon-407b9",
+  storageBucket: "codeon-407b9.firebasestorage.app",
+  messagingSenderId: "490819282691",
+  appId: "1:490819282691:web:0c0e3efd5bab36"
 };
 
 let auth = null;
