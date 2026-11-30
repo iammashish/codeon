@@ -2,41 +2,142 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Codeon — AI Coding Studio</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=37" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+<link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+
+
+
+
+
+<script id="codeonFastBoot">
+if (localStorage.getItem("codeon_was_authed") === "1") {
+  document.documentElement.classList.add("fast-authed");
+}
+</script>
+<style id="codeonFastBootCss">
+html.fast-authed #authGate {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Lock Composer Search Bar Strictly at Bottom */
+html body footer.composer-wrap {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 796px !important;
+  padding: 12px 14px 16px 14px !important;
+  z-index: 50 !important;
+}
+html body #messagesArea {
+  padding-bottom: 145px !important;
+}
+</style>
+
+
+
+<script id="v37ThemeBoot">
+(function() {
+  try {
+    var keys = ["codeon_theme", "theme", "codeon-theme", "darkMode"];
+    var saved = "";
+    for (var i = 0; i < keys.length; i++) {
+      var v = localStorage.getItem(keys[i]);
+      if (v) { saved = String(v).toLowerCase(); break; }
+    }
+    var isDark = saved === "dark" || saved === "true" || saved === "1";
+    if (isDark) {
+      document.documentElement.classList.add("dark", "dark-mode", "v36-dark");
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else if (saved === "light" || saved === "false" || saved === "0") {
+      document.documentElement.classList.remove("dark", "dark-mode", "v36-dark");
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
-  <div class="app-shell">
+  <!-- Animated Google Sign-In Gate -->
+  <div id="authGate" class="auth-gate" aria-hidden="false">
+    <div class="auth-mesh-bg">
+      <div class="mesh-blob mesh-blob-1"></div>
+      <div class="mesh-blob mesh-blob-2"></div>
+    </div>
+
+    <div class="auth-stage" id="authStage">
+      <div class="ai-brand-hero">
+        <div class="glass-prism-ring">
+          <div class="prism-shimmer"></div>
+          <img src="/logo.jpg" alt="Codeon" class="prism-cube-logo" />
+        </div>
+        <span class="ai-pill-tag">CODEON AI</span>
+      </div>
+
+      <div class="auth-card-panel" id="authCardPanel">
+        <button type="button" id="googleGateSignInBtn" class="google-continue-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="googleGateBtnText">Continue with Google</span>
+        </button>
+
+        <p class="auth-status-msg" id="authStatusMsg"></p>
+      </div>
+    </div>
+  </div>
+  <!-- End Sign-In Gate -->
+
+<div class="app-shell">
     <!-- Slide-out Drawer Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
         <div class="brand">
-          <span class="brand-cube">◈</span>
+          <img src="/logo.jpg" alt="Codeon" style="width:26px;height:26px;border-radius:7px;object-fit:cover;border:1px solid rgba(148,163,184,0.25);" />
           <span class="brand-name">Codeon</span>
         </div>
         <button class="icon-btn" id="closeSidebarBtn" title="Close">✕</button>
       </div>
 
-      <button class="new-chat-btn" id="newChatBtn">
-        <span>＋</span> New Coding Session
-      </button>
+      <div class="drawer-nav">
+        <button class="drawer-action-primary" id="newChatBtn">
+          <span class="drawer-ico">✎</span>
+          <span>New chat</span>
+        </button>
+      </div>
 
-      <div class="section-label">HISTORY</div>
+      <div class="drawer-history-head">
+        <span class="section-label">Recent chats</span>
+      </div>
+
       <div class="chat-list" id="chatList"></div>
 
       <div class="sidebar-footer">
-        <button class="ghost-btn" id="openMemoryBtn">
-          <span>◇</span> Smart Coding Memory
-        </button>
-        <div class="user-card">
-          <div class="user-meta">
+        <button class="ghost-btn" id="installAppBtn" style="display:none;"><span>↓</span> Download App</button>
+        <div class="user-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="user-meta" style="display:flex;flex-direction:column;gap:2px;min-width:0;">
             <span class="user-name" id="userName">Guest Coder</span>
-            <span class="user-quota" id="userQuota">20 msgs left today</span>
+            <span class="user-quota" id="userQuota" style="font-size:11.5px;opacity:0.72;">Sign in required</span>
           </div>
-          <button class="auth-btn" id="authBtn">Sign In</button>
+          <button type="button" id="authBtn" class="drawer-signout-btn">Sign Out</button>
         </div>
+      </div>
       </div>
     </aside>
 
@@ -50,9 +151,39 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="icon-btn" id="openSidebarBtn" title="Sessions">☰</button>
+        <div class="mode-selector" id="modeSelector">
+          <button class="mode-pill-btn" id="modePillBtn" type="button" title="Switch Codeon Model">
+            <span class="mode-pill-icon" id="modePillIcon">✦</span>
+            <span class="mode-pill-label" id="modePillLabel">Spark</span>
+            <span class="mode-pill-caret">▾</span>
+          </button>
+          <div class="mode-menu" id="modeMenu" hidden>
+            <button class="mode-option" type="button" data-mode="sense" data-icon="◈" data-label="Sense">
+              <span class="mode-opt-icon">◈</span>
+              <span class="mode-opt-text"><strong>Sense</strong><small>Smart auto-routing for any task</small></span>
+              <span class="mode-opt-check">✓</span>
+            </button>
+            <button class="mode-option active" type="button" data-mode="spark" data-icon="✦" data-label="Spark">
+              <span class="mode-opt-icon">✦</span>
+              <span class="mode-opt-text"><strong>Spark</strong><small>Everyday AI &amp; fast study help</small></span>
+              <span class="mode-opt-check">✓</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="nexus" data-icon="❖" data-label="Nexus">
+              <span class="mode-opt-icon">❖</span>
+              <span class="mode-opt-text"><strong>Nexus</strong><small>Deep logic &amp; step-by-step analysis</small></span>
+              <span class="mode-opt-check">✓</span>
+            </button>
+            <button class="mode-option" type="button" data-mode="forge" data-icon="⌘" data-label="Forge">
+              <span class="mode-opt-icon">⌘</span>
+              <span class="mode-opt-text"><strong>Forge</strong><small>Code engine, debugging &amp; live UI</small></span>
+              <span class="mode-opt-check">✓</span>
+            </button>
+          </div>
+        </div>
           <span class="workspace-title" id="currentChatTitle"></span>
         </div>
         <div class="topbar-right">
+        <button id="floatingInstallBtn" class="topbar-install-btn" style="display:none;">Download</button>
           <button class="icon-btn" id="themeToggleBtn" title="Toggle Theme">◐</button>
           <button class="avatar-btn" id="topAvatarBtn" title="Account">
             <span id="avatarInitial">C</span>
@@ -65,42 +196,13 @@
         <!-- Home Hero + Bento Grid -->
         <div class="home-stage" id="welcomeScreen">
           <div class="hero-greeting">
-            <h1>Hello <span class="accent-name" id="heroUserName">Coder</span><br />What shall we build?</h1>
+            <h1>Hello <span class="accent-name" id="heroUserName">Coder</span><br />How can I help today?</h1>
           </div>
 
           <div class="bento-section">
-            <div class="bento-brand">
-              <span class="brand-cube">◈</span>
-              <span>Codeon Engine</span>
-            </div>
+            
 
-            <div class="bento-grid">
-              <!-- Tall Left Feature Card -->
-              <button class="bento-card bento-tall starter-chip" data-prompt="Build a complete, responsive single-file HTML/CSS/JS glassmorphism portfolio card with interactive hover glow.">
-                <span class="bento-text">Build a sleek glassmorphism web component with live preview</span>
-                <span class="bento-icon">▣</span>
-              </button>
-
-              <!-- Right Stacked Column -->
-              <div class="bento-right">
-                <button class="bento-card bento-mid starter-chip" data-prompt="Help me debug and optimize my code for better speed and clean structure.">
-                  <span class="bento-text">Debug &amp; Optimize Code</span>
-                  <span class="bento-icon">△</span>
-                </button>
-
-                <div class="bento-dock">
-                  <button type="button" class="dock-action starter-chip" data-prompt="Write a clean Python algorithm with time and space complexity explained." title="Algorithms">
-                    <span>◇</span>
-                  </button>
-                  <button type="button" class="dock-action" id="quickSandboxBtn" title="Open Live Sandbox">
-                    <span>▶</span>
-                  </button>
-                  <button type="button" class="dock-action" id="quickMemoryBtn" title="Smart Memory">
-                    <span>✦</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+            
           </div>
         </div>
       </section>
@@ -108,16 +210,32 @@
       <!-- Bottom Rounded Prompt Container -->
       <footer class="composer-wrap">
         <form class="composer" id="chatForm">
+      <div id="imagePreviewBar" class="image-preview-bar hidden"></div>
+      <input type="file" id="galleryInput" accept="image/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;" />
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;" />
           <textarea
             id="promptInput"
             rows="2"
-            placeholder="Ask Codeon to write, debug, or build..."
+            placeholder="Ask Codeon anything..."
             required
           ></textarea>
           <div class="composer-bar">
             <div class="composer-tools">
-              <button type="button" class="tool-icon" id="clearPromptBtn" title="Clear">⌫</button>
-              <button type="button" class="tool-icon" id="insertSnippetBtn" title="Insert Code Tag">{ }</button>
+      <div class="attach-wrap">
+        <button type="button" class="tool-icon" id="attachMenuBtn" title="Attach image" aria-label="Attach image">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div id="attachPopover" class="attach-popover hidden">
+          <label for="galleryInput" class="attach-opt" id="pickGalleryBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>Photos</span>
+          </label>
+          <label for="cameraInput" class="attach-opt" id="pickCameraBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>Camera</span>
+          </label>
+        </div>
+      </div>
             </div>
             <button type="submit" class="send-btn" id="sendBtn" title="Send">▲</button>
           </div>
@@ -155,6 +273,1344 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=37"></script>
+
+
+<script id="codeonDomFix">
+(function() {
+  function portalSidebar() {
+    var sb = document.getElementById("sidebar");
+    var ov = document.getElementById("sidebarOverlay");
+    if (ov) document.body.appendChild(ov);
+    if (sb) document.body.appendChild(sb);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", portalSidebar);
+  } else {
+    portalSidebar();
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      var reloaded = sessionStorage.getItem("codeon_v20_reloaded");
+      var foundOld = false;
+      regs.forEach(function(r) {
+        if (!r.active || !r.active.scriptURL.includes("v20")) {
+          r.unregister();
+          foundOld = true;
+        }
+      });
+      if (foundOld && !reloaded) {
+        sessionStorage.setItem("codeon_v20_reloaded", "1");
+        window.location.reload(true);
+      }
+    });
+  }
+})();
+</script>
+<style id="codeonMasterUI">
+/* Pure Solid Backgrounds - Zero Purple Glow */
+html::before, html::after, body::before, body::after,
+.app-shell::before, .app-shell::after, .workspace::before, .workspace::after,
+.topbar::before, .topbar::after, .ambient-glow, .bg-glow, .mesh-blob, .auth-mesh-bg {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+html:not([data-theme="light"]),
+html:not([data-theme="light"]) body,
+html:not([data-theme="light"]) .app-shell,
+html:not([data-theme="light"]) .workspace,
+html:not([data-theme="light"]) .topbar,
+html:not([data-theme="light"]) #messagesArea {
+  background: #0b0d12 !important;
+  background-color: #0b0d12 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] .app-shell,
+html[data-theme="light"] .workspace,
+html[data-theme="light"] .topbar,
+html[data-theme="light"] #messagesArea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+}
+
+/* Topbar Buttons */
+html:not([data-theme="light"]) .icon-btn,
+html:not([data-theme="light"]) .mode-pill-btn,
+html:not([data-theme="light"]) #themeToggleBtn {
+  background: #161922 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="light"] .icon-btn,
+html[data-theme="light"] .mode-pill-btn,
+html[data-theme="light"] #themeToggleBtn {
+  background: #f4f4f5 !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Overlay ONLY covers right side (285px to right edge) - NEVER touches sidebar */
+#sidebarOverlay:not(.hidden) {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: min(285px, 82vw) !important;
+  right: 0 !important;
+  width: auto !important;
+  z-index: 2147483640 !important;
+  background: rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Sidebar 100% Solid & Crisp (tag-agnostic #sidebar) */
+#sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 285px !important;
+  max-width: 82vw !important;
+  z-index: 2147483647 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-image: none !important;
+}
+
+html[data-theme="light"] #sidebar {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.09) !important;
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.06) !important;
+}
+html[data-theme="light"] #sidebar * {
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] #sidebar .new-chat-btn,
+html[data-theme="light"] #sidebar #newChatBtn,
+html[data-theme="light"] #sidebar .chat-item.active {
+  background: #f1f5f9 !important;
+}
+
+html:not([data-theme="light"]) #sidebar {
+  background: #111318 !important;
+  background-color: #111318 !important;
+  color: #f8fafc !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.8) !important;
+}
+html:not([data-theme="light"]) #sidebar * {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+}
+html:not([data-theme="light"]) #sidebar .new-chat-btn,
+html:not([data-theme="light"]) #sidebar #newChatBtn,
+html:not([data-theme="light"]) #sidebar .chat-item.active {
+  background: #1c202a !important;
+}
+
+/* Composer & Chat Bubbles */
+html[data-theme="light"] footer.composer-wrap {
+  background: linear-gradient(to top, #ffffff 82%, rgba(255, 255, 255, 0)) !important;
+}
+html[data-theme="light"] .composer-box,
+html[data-theme="light"] #chatForm {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06) !important;
+  border-radius: 26px !important;
+}
+html:not([data-theme="light"]) footer.composer-wrap {
+  background: linear-gradient(to top, #0b0d12 82%, rgba(11, 13, 18, 0)) !important;
+}
+html:not([data-theme="light"]) .composer-box,
+html:not([data-theme="light"]) #chatForm {
+  background: #161922 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 26px !important;
+}
+html[data-theme="light"] #messagesArea .msg-user {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+html:not([data-theme="light"]) #messagesArea .msg-user {
+  background: #1c202a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+</style>
+<style id="codeonV27Features">
+/* 1. Top Scroll Text Blending Mask */
+html body #messagesArea {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.3) 14px, #000000 36px, #000000 100%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.3) 14px, #000000 36px, #000000 100%) !important;
+}
+
+/* 2. Dynamic Search Bar Rise Animation */
+html body footer.composer-wrap {
+  --kb-offset: 0px;
+  transform: translate3d(0, calc(-1 * var(--kb-offset)), 0) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform !important;
+}
+html body footer.composer-wrap.composer-focused .composer-box,
+html body footer.composer-wrap.composer-focused #chatForm {
+  transform: translateY(-2px) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+}
+
+/* 3. Clean Monochrome SVG Speaker Button */
+.ai-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ai-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+html[data-theme="light"] .ai-speak-btn {
+  color: #64748b !important;
+}
+html[data-theme="light"] .ai-speak-btn:hover,
+html[data-theme="light"] .ai-speak-btn.speaking {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html:not([data-theme="light"]) .ai-speak-btn {
+  color: #94a3b8 !important;
+}
+html:not([data-theme="light"]) .ai-speak-btn:hover,
+html:not([data-theme="light"]) .ai-speak-btn.speaking {
+  background: #1c202a !important;
+  color: #f8fafc !important;
+}
+.ai-speak-btn:active {
+  transform: scale(0.92);
+}
+</style>
+<style id="codeonV28Addons">
+/* Attachment + Menu & Image Preview */
+.attach-wrap { position: relative; display: inline-flex; align-items: center; }
+.attach-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  min-width: 148px;
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 999;
+}
+.attach-popover.hidden { display: none !important; }
+html[data-theme="light"] .attach-popover {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12) !important;
+}
+html:not([data-theme="light"]) .attach-popover {
+  background: #161922 !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.65) !important;
+}
+.attach-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+html[data-theme="light"] .attach-opt { color: #0f172a !important; }
+html[data-theme="light"] .attach-opt:hover { background: #f1f5f9 !important; }
+html:not([data-theme="light"]) .attach-opt { color: #f8fafc !important; }
+html:not([data-theme="light"]) .attach-opt:hover { background: #222734 !important; }
+
+.image-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 4px 8px;
+}
+.image-preview-bar.hidden { display: none !important; }
+.img-thumb-wrap {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(128,128,128,0.25);
+}
+.img-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-thumb-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.user-attached-img {
+  max-width: 210px;
+  max-height: 210px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  display: block;
+  object-fit: cover;
+}
+
+/* 7-Button AI Action Bar */
+.ai-msg-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 8px;
+  position: relative;
+}
+.ai-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+html[data-theme="light"] .ai-act-btn { color: #64748b !important; }
+html[data-theme="light"] .ai-act-btn:hover,
+html[data-theme="light"] .ai-act-btn.active { background: #f1f5f9 !important; color: #0f172a !important; }
+html:not([data-theme="light"]) .ai-act-btn { color: #94a3b8 !important; }
+html:not([data-theme="light"]) .ai-act-btn:hover,
+html:not([data-theme="light"]) .ai-act-btn.active { background: #1c202a !important; color: #f8fafc !important; }
+.ai-act-btn:active { transform: scale(0.92); }
+
+.ai-more-wrap { position: relative; display: inline-flex; }
+.ai-more-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  min-width: 162px;
+  border-radius: 12px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 999;
+}
+.ai-more-menu.hidden { display: none !important; }
+html[data-theme="light"] .ai-more-menu {
+  background: #ffffff !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+html:not([data-theme="light"]) .ai-more-menu {
+  background: #161922 !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.65) !important;
+}
+.ai-more-item {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+html[data-theme="light"] .ai-more-item { color: #0f172a !important; }
+html[data-theme="light"] .ai-more-item:hover { background: #f1f5f9 !important; }
+html:not([data-theme="light"]) .ai-more-item { color: #f8fafc !important; }
+html:not([data-theme="light"]) .ai-more-item:hover { background: #222734 !important; }
+
+/* Toast Notification */
+.codeon-toast {
+  position: fixed;
+  bottom: 112px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2147483647;
+}
+.codeon-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+html[data-theme="light"] .codeon-toast { background: #0f172a; color: #ffffff; }
+html:not([data-theme="light"]) .codeon-toast { background: #f8fafc; color: #0b0d12; }
+</style>
+<style id="codeonV29Styles">
+/* V29 Modular Feature Styles (Inherits V28 Solid Light/Dark Variables) */
+.v29-sb-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 6px 12px;
+  padding: 7px 11px;
+  border-radius: 10px;
+}
+html[data-theme="light"] .v29-sb-search-wrap { background: #f1f5f9 !important; border: 1px solid rgba(0,0,0,0.08) !important; }
+html:not([data-theme="light"]) .v29-sb-search-wrap { background: #1c202a !important; border: 1px solid rgba(255,255,255,0.08) !important; }
+.v29-sb-search-wrap input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.84rem;
+}
+
+.v29-sidebar-mem-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 6px 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+html[data-theme="light"] .v29-sidebar-mem-btn:hover { background: #f1f5f9 !important; }
+html:not([data-theme="light"]) .v29-sidebar-mem-btn:hover { background: #1c202a !important; }
+
+/* Quick-Start Template Cards */
+.v29-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 580px;
+  margin: 18px auto 0 auto;
+  padding: 0 12px;
+}
+.v29-starter-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+html[data-theme="light"] .v29-starter-card {
+  background: #f8fafc !important;
+  border: 1px solid rgba(0,0,0,0.09) !important;
+  color: #0f172a !important;
+}
+html:not([data-theme="light"]) .v29-starter-card {
+  background: #161922 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #f8fafc !important;
+}
+.v29-starter-card:active { transform: scale(0.98); }
+.v29-starter-icon { margin-top: 2px; opacity: 0.85; }
+.v29-starter-text { display: flex; flex-direction: column; gap: 2px; }
+.v29-starter-text strong { font-size: 0.85rem; font-weight: 600; }
+.v29-starter-text span { font-size: 0.75rem; opacity: 0.72; line-height: 1.3; }
+
+/* Attachment Pills & Mic Active State */
+.v29-chip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+html[data-theme="light"] .v29-chip-pill { background: #f1f5f9; color: #0f172a; border: 1px solid rgba(0,0,0,0.1); }
+html:not([data-theme="light"]) .v29-chip-pill { background: #1c202a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); }
+.v29-chip-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v29-chip-pill button { border: none; background: transparent; color: inherit; cursor: pointer; display: inline-flex; padding: 0; }
+.v29-mic-active { color: #ef4444 !important; animation: v29Pulse 1.1s infinite; }
+@keyframes v29Pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* Generated Image Card */
+.v29-gen-img-card { display: inline-flex; flex-direction: column; gap: 8px; max-width: 280px; }
+.v29-gen-img-card img { width: 100%; border-radius: 12px; display: block; }
+.v29-dl-img-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; text-decoration: none;
+}
+html[data-theme="light"] .v29-dl-img-btn { background: #0f172a; color: #ffffff; }
+html:not([data-theme="light"]) .v29-dl-img-btn { background: #f8fafc; color: #0b0d12; }
+
+/* Memory Modal */
+.v29-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2147483646;
+}
+.v29-modal-backdrop.hidden { display: none !important; }
+.v29-modal-card { width: 100%; max-width: 380px; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 11px; }
+html[data-theme="light"] .v29-modal-card { background: #ffffff; color: #0f172a; border: 1px solid rgba(0,0,0,0.12); }
+html:not([data-theme="light"]) .v29-modal-card { background: #161922; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); }
+.v29-modal-head { display: flex; align-items: center; justify-content: space-between; }
+.v29-icon-close { border: none; background: transparent; color: inherit; cursor: pointer; padding: 4px; }
+.v29-modal-sub { font-size: 0.8rem; opacity: 0.72; margin: 0; }
+.v29-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; }
+.v29-field input, .v29-field select { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(128,128,128,0.28); background: transparent; color: inherit; font-size: 0.86rem; }
+.v29-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.v29-btn-ghost, .v29-btn-primary { padding: 7px 14px; border-radius: 9px; font-size: 0.83rem; font-weight: 500; cursor: pointer; border: none; }
+.v29-btn-ghost { background: rgba(128,128,128,0.16); color: inherit; }
+html[data-theme="light"] .v29-btn-primary { background: #0f172a; color: #ffffff; }
+html:not([data-theme="light"]) .v29-btn-primary { background: #f8fafc; color: #0b0d12; }
+
+/* Read-only Shared Banner */
+.v29-shared-banner {
+  text-align: center; padding: 9px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.82rem;
+}
+html[data-theme="light"] .v29-shared-banner { background: #f1f5f9; color: #0f172a; }
+html:not([data-theme="light"]) .v29-shared-banner { background: #1c202a; color: #f8fafc; }
+</style>
+<script src="features-v29.js?v=37"></script>
+<style id="codeonScrollFixV33">
+.workspace, .main-stage, .chat-shell {
+  min-height: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#messagesArea, .messages-area {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: contain !important;
+  padding-bottom: 165px !important;
+}
+</style>
+<style id="codeonSidebarFixV35">
+/* V35 Isolated Sidebar Recent Chats Vertical Clipping & Scroll Fix */
+#sidebar, .sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#sidebar > *:not(#chatHistoryList):not(.chat-history):not(.chat-list):not(.session-list):not(#sessionList),
+.sidebar > *:not(#chatHistoryList):not(.chat-history):not(.chat-list):not(.session-list):not(#sessionList) {
+  flex-shrink: 0 !important;
+}
+
+#chatHistoryList, .chat-history, .chat-list, .session-list, #sessionList {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding-bottom: 8px !important;
+}
+
+#sidebar .chat-item,
+#sidebar [data-session-id],
+.sidebar .chat-item,
+.sidebar [data-session-id] {
+  height: auto !important;
+  max-height: none !important;
+  min-height: auto !important;
+  padding: 10px 12px !important;
+  line-height: 1.45 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#sidebar .chat-item > span:first-child,
+#sidebar .chat-item .chat-title,
+#sidebar .chat-item .session-title,
+#sidebar [data-session-id] > span:first-child,
+#sidebar [data-session-id] .chat-title,
+#sidebar [data-session-id] .session-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  line-height: 1.45 !important;
+  padding: 2px 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+#sidebar .chat-item button,
+#sidebar [data-session-id] button {
+  flex-shrink: 0 !important;
+}
+</style>
+<style id="codeonV36Styles">
+/* ==========================================================================
+   1. UNIFORM DARK MODE OVERRIDES (Header, Composer, Menus, Modals, Sidebar)
+   ========================================================================== */
+html.v36-dark, body.v36-dark,
+html.dark, body.dark,
+html.dark-mode, body.dark-mode,
+[data-theme="dark"] {
+  --bg: #0f1115 !important;
+  --surface: #171a21 !important;
+  --surface-2: #1e222b !important;
+  --border: #2a2f3a !important;
+  --text: #f3f4f6 !important;
+  --muted: #9ca3af !important;
+  background-color: #0f1115 !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark .topbar,
+body.v36-dark header,
+body.dark .topbar,
+body.dark-mode .topbar,
+[data-theme="dark"] .topbar {
+  background: #0f1115 !important;
+  border-bottom: 1px solid #262a34 !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark .topbar button,
+body.v36-dark header button,
+body.v36-dark .icon-btn,
+body.dark .topbar button,
+body.dark-mode .topbar button,
+[data-theme="dark"] .topbar button {
+  background: #1b1f27 !important;
+  border-color: #2c313d !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark #sidebar,
+body.v36-dark .sidebar,
+body.dark #sidebar,
+body.dark-mode #sidebar,
+[data-theme="dark"] #sidebar {
+  background: #13161c !important;
+  border-right: 1px solid #262a34 !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark #sidebar input,
+body.v36-dark .sidebar input,
+body.dark #sidebar input,
+[data-theme="dark"] #sidebar input {
+  background: #1c2029 !important;
+  border-color: #2e3442 !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark .composer-wrap,
+body.v36-dark .composer-box,
+body.v36-dark #chatForm,
+body.dark .composer-box,
+body.dark #chatForm,
+[data-theme="dark"] #chatForm {
+  background: #171a21 !important;
+  border-color: #2c313d !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark #chatForm textarea,
+body.v36-dark #promptInput,
+body.dark #promptInput,
+[data-theme="dark"] #promptInput {
+  background: transparent !important;
+  color: #f3f4f6 !important;
+}
+
+body.v36-dark #chatForm button:not(#sendBtn),
+body.dark #chatForm button:not(#sendBtn),
+[data-theme="dark"] #chatForm button:not(#sendBtn) {
+  color: #d1d5db !important;
+}
+
+/* ==========================================================================
+   2. MODAL Z-INDEX & CENTERED OVERLAY FIX (Prevents Sidebar Overlap)
+   ========================================================================== */
+.modal, .modal-backdrop, .v29-modal-backdrop, .v36-modal-overlay,
+#memoryModal, #settingsModal, #authModal {
+  z-index: 9999 !important;
+}
+
+.v36-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.v36-modal-box, .modal-card, .modal-content, .v29-modal-card {
+  position: relative;
+  z-index: 10000 !important;
+  width: 100%;
+  max-width: 440px;
+  max-height: 84vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 16px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+body.v36-dark .v36-modal-box,
+body.v36-dark .modal-card,
+body.v36-dark .modal-content,
+body.v36-dark .v29-modal-card,
+body.dark .modal-card,
+[data-theme="dark"] .modal-card {
+  background: #181b22 !important;
+  color: #f3f4f6 !important;
+  border-color: #2d3340 !important;
+}
+
+.v36-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.v36-icon-btn {
+  background: transparent;
+  border: 1px solid rgba(128,128,128,0.25);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* ==========================================================================
+   3. + ATTACHMENT MENU, VOICE LISTENING BANNER & INLINE PILLS
+   ========================================================================== */
+#v36ComposerTopWrapper {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 6px auto;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.v36-listening-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+}
+
+body.v36-dark .v36-listening-pill {
+  background: #262b36;
+  color: #f9fafb;
+  border: 1px solid #374151;
+}
+
+.v36-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: v36Pulse 1s infinite;
+}
+
+@keyframes v36Pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.v36-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v36-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+.v36-chip.active {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+body.v36-dark .v36-chip {
+  background: #20242e;
+  color: #e5e7eb;
+  border-color: #323846;
+}
+
+body.v36-dark .v36-chip.active {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.v36-chip button {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  color: inherit;
+  cursor: pointer;
+}
+
+.v36-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(128,128,128,0.28);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.v36-inline-pill.active {
+  background: #111827;
+  color: #ffffff !important;
+  border-color: #111827;
+}
+
+body.v36-dark .v36-inline-pill.active {
+  background: #f3f4f6;
+  color: #111827 !important;
+}
+
+.v36-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.v36-attach-menu {
+  position: fixed;
+  z-index: 9500;
+  min-width: 210px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.v36-dark .v36-attach-menu {
+  background: #1b1f27;
+  color: #f3f4f6;
+  border-color: #2f3542;
+}
+
+.v36-attach-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.v36-attach-menu button:hover,
+.v36-attach-menu button.active {
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.v36-mic-active {
+  color: #ef4444 !important;
+}
+
+/* ==========================================================================
+   4. HOME SCREEN 4 COMPACT STARTER CARDS
+   ========================================================================== */
+.v36-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+  margin: 18px auto 0 auto;
+  padding: 0 8px;
+}
+
+.v36-starter-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: rgba(128, 128, 128, 0.05);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.v36-starter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.12);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. SIDEBAR THREE-DOT MENU, PIN INDICATOR, SEARCH EMPTY STATE & CAMERA/PROMPTS
+   ========================================================================== */
+.v36-chat-dots-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.v36-pinned {
+  border-left: 2px solid currentColor !important;
+}
+
+.v36-dropdown-menu {
+  position: fixed;
+  z-index: 9800;
+  min-width: 150px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+body.v36-dark .v36-dropdown-menu {
+  background: #1b1f27;
+  color: #f3f4f6;
+  border-color: #2f3542;
+}
+
+.v36-dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.v36-no-match {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.v36-cam-stage {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 3/4;
+  max-height: 55vh;
+}
+
+.v36-cam-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v36-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.v36-btn-primary {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body.v36-dark .v36-btn-primary {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.v36-btn-secondary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(128,128,128,0.3);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.v36-prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.v36-saved-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(128,128,128,0.22);
+}
+
+.v36-saved-use {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v36-saved-use strong { font-size: 13px; }
+.v36-saved-use span {
+  font-size: 12px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v36-saved-del {
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.v36-prompt-add {
+  display: flex;
+  gap: 8px;
+}
+
+.v36-prompt-add input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(128,128,128,0.3);
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+}
+
+#v36Toast {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 10500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.24);
+}
+
+#v36Toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+<script src="v36-suite.js?v=37"></script>
+<style id="codeonV37TouchFix">
+/* Unmount / disable pointer events on any hidden or faded splash, backdrop, or modal */
+.hidden,
+[hidden],
+[aria-hidden="true"],
+.splash-screen.fade-out,
+.splash-screen.hidden,
+#splashScreen.fade-out,
+#splashScreen.hidden,
+#bootSplash.hidden,
+.modal.hidden,
+.modal-backdrop.hidden,
+.v29-modal-backdrop.hidden,
+.v36-modal-overlay.hidden,
+#sidebarBackdrop.hidden,
+.sidebar-backdrop.hidden,
+.drawer-backdrop.hidden,
+#memoryModal.hidden,
+#settingsModal.hidden,
+#authModal.hidden,
+#shareModal.hidden,
+#previewModal.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Ensure interactive controls stay above passive containers */
+.topbar, header, #chatForm, .composer-box, #v36ComposerTopWrapper, #welcomeScreen, .v36-starter-grid {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+</style>
+<style id="v38IsolatedCss">
+/* 1. Ensure Memory & all modals stay strictly above sidebar drawer */
+.v29-modal-backdrop, .modal-backdrop, .modal, #memoryModal {
+  z-index: 2147483647 !important;
+}
+.sidebar, #sidebar {
+  z-index: 900 !important;
+}
+
+/* 3. 2x2 Starter Cards grid on empty home screen */
+.v38-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin: 18px auto 0 auto;
+}
+.v38-starter-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(128, 128, 128, 0.06);
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.v38-starter-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.12);
+  flex-shrink: 0;
+}
+
+/* 4. Bottom padding on #chatList + 3-dot Pin/Rename button */
+#chatList {
+  padding-bottom: 16px !important;
+}
+.v38-pinned-row {
+  border-left: 2px solid currentColor !important;
+}
+.v38-dots-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v38-row-menu {
+  position: fixed;
+  z-index: 2147483647;
+  min-width: 136px;
+  border-radius: 12px;
+  padding: 5px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+html[data-theme="dark"] .v38-row-menu,
+body.dark .v38-row-menu,
+body.v36-dark .v38-row-menu {
+  background: #1b1f27;
+  color: #f3f4f6;
+  border-color: #2f3542;
+}
+.v38-row-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+</style>
+<script src="v38-isolated.js?v=38"></script>
+<script src="v39-surgical.js?v=40"></script>
+<style id="v39SurgicalCss">
+html body #sidebarOverlay.sidebar-overlay,
+#sidebarOverlay:not(.hidden),
+#sidebarOverlay,
+.sidebar-overlay {
+  z-index: 40 !important;
+}
+html body #sidebar,
+#sidebar,
+.sidebar {
+  z-index: 50 !important;
+  pointer-events: auto !important;
+}
+#sidebar .chat-list,
+#sidebar .chat-history,
+#sidebar .session-list,
+#sessionList {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  pointer-events: auto !important;
+}
+#memoryModal, #v29MemoryModal, .v29-modal-backdrop, .modal-backdrop, .modal {
+  z-index: 2147483647 !important;
+}
+</style>
+<script src="v41-camera.js?v=44"></script>
 </body>
 </html>
