@@ -876,7 +876,6 @@
 
       const cards = [
         { title: "Study Helper", icon: SVG.study, prompt: "Explain this topic step-by-step with simple examples: " },
-        { title: "Code Fixer", icon: SVG.code, prompt: "Debug this code and give me the clean working fix: " },
         { title: "Email Writer", icon: SVG.mail, prompt: "Write a clear, professional email about: " },
         { title: "Daily Planner", icon: SVG.calendar, prompt: "Create a practical hour-by-hour daily schedule for: " }
       ];

@@ -191,12 +191,6 @@
           prompt: "Help me understand a topic step-by-step with simple examples and key points: "
         },
         {
-          icon: SVG.code,
-          title: "Code Fixer",
-          desc: "Debug errors and optimize your code",
-          prompt: "Find and fix any bugs in my code, and explain what was wrong:\n\n"
-        },
-        {
           icon: SVG.mail,
           title: "Email Writer",
           desc: "Draft clear, professional messages",

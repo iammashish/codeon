@@ -1,4 +1,4 @@
-const CACHE_NAME = "codeon-pwa-v47-1.1";
+const CACHE_NAME = "codeon-pwa-v47-1.2";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
