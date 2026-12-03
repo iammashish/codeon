@@ -489,7 +489,8 @@
         }
 
         // Create Image Mode handler (isolated with graceful fallback)
-        if (window.__v29CreateImageMode && promptInput && promptInput.value.trim()) {
+        const __v29ImgRe = /^(generate|create|draw|make|design|render|paint)\s+(an?\s+)?(image|picture|photo|illustration|art|logo|wallpaper|poster|sketch)\b|\b(image|photo|picture|tasveer)\s+(banao|bana\s*do|generate\s*karo|create\s*karo)\b/i;
+      if ((window.__v29CreateImageMode || (promptInput && __v29ImgRe.test(promptInput.value.trim()))) && promptInput && promptInput.value.trim()) {
           e.preventDefault();
           e.stopImmediatePropagation();
           const imgPrompt = promptInput.value.trim();
